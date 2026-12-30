@@ -1,0 +1,4 @@
+# Samakan akhir baris di Windows dan Linux
+* text=auto
+*.bat text eol=crlf
+*.woff2 binary

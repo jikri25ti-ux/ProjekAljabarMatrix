@@ -1,0 +1,111 @@
+/* Merah tua #7A1420, merah gelap #560D16, sobekan karcis #F1DFE0, teks #261A1B */
+.block-container { max-width: 1080px; padding-top: 0; padding-bottom: 4rem; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* Papan judul selebar layar */
+.papan {
+  background: #7A1420; color: #fff; padding: 3rem 0 1.75rem; margin-bottom: .75rem;
+  box-shadow: 0 0 0 100vmax #7A1420; clip-path: inset(0 -100vmax);
+}
+.papan h1 { font-family: 'Big Shoulders Display', sans-serif; color: #fff; font-size: 4.25rem; font-weight: 800; line-height: 1; padding: 0; margin: 0 0 .6rem; }
+.papan p { margin: 0; max-width: 62ch; color: #F6E4E5; }
+
+h2, h3, h4 { font-weight: 700 !important; }
+.stTabs [data-baseweb="tab-list"] { gap: 1.5rem; }
+.stTabs [data-baseweb="tab"] p { font-size: 1rem; }
+.stTabs [aria-selected="true"] p { font-weight: 700; }
+
+/* Karcis: elemen utama halaman */
+.karcis-baris { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 1rem; margin: .5rem 0 1.5rem; }
+.karcis {
+  --sobek: 5.4rem; display: grid; grid-template-columns: 1fr var(--sobek); min-height: 9.5rem;
+  background: #7A1420; color: #fff;
+  -webkit-mask: radial-gradient(circle .55rem at calc(100% - var(--sobek)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle .55rem at calc(100% - var(--sobek)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle .55rem at calc(100% - var(--sobek)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle .55rem at calc(100% - var(--sobek)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.karcis-isi { padding: 1rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between; }
+.karcis-judul { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 1.75rem; line-height: 1.05; }
+.karcis:first-child .karcis-judul { font-size: 2.6rem; }
+.karcis-ket { font-size: .875rem; color: #F6E4E5; }
+.karcis-skor {
+  background: #F1DFE0; color: #560D16; border-left: 2px dashed #7A1420;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.karcis-skor b { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 2.2rem; line-height: 1; }
+.karcis-skor span { font-size: .8rem; }
+
+/* Tabel */
+[data-testid="stTable"] th { background: #F6F1F1; color: #560D16 !important; font-weight: 600; }
+[data-testid="stTable"] td { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .papan h1 { font-size: 3.1rem; }
+  .karcis-baris { grid-template-columns: 1fr; }
+  .karcis { min-height: 7rem; }
+}
+
+/* ---------- Efek dan animasi ---------- */
+
+/* Papan judul: sorot proyektor bergerak pelan, lampu bioskop berkedip bergantian */
+.papan { position: relative; padding-bottom: 2.6rem; }
+.papan h1, .papan p { position: relative; z-index: 1; }
+.papan::before {
+  content: ""; position: absolute; z-index: 0; top: -60%; left: 35%; width: 46rem; height: 220%;
+  background: radial-gradient(closest-side, rgba(255, 190, 170, .34), rgba(255, 190, 170, 0));
+  animation: sorot 11s ease-in-out infinite alternate; pointer-events: none;
+}
+.papan::after {
+  content: ""; position: absolute; z-index: 1; bottom: .6rem; left: -50vw; right: -50vw; height: .5rem;
+  background:
+    radial-gradient(circle, #FFE3B8 0 .16rem, rgba(255, 214, 150, .35) .17rem, transparent .25rem) 0 0 / 3rem 100% repeat-x,
+    radial-gradient(circle, #B4505A 0 .16rem, transparent .18rem) 1.5rem 0 / 3rem 100% repeat-x;
+  animation: lampu 1.6s steps(2, jump-none) infinite;
+}
+@keyframes sorot { from { transform: translateX(-24rem); } to { transform: translateX(16rem); } }
+@keyframes lampu { from { background-position: 0 0, 1.5rem 0; } to { background-position: 1.5rem 0, 3rem 0; } }
+
+/* Judul muncul seperti tirai dibuka, sekali saja */
+.papan h1 { animation: tirai .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes tirai { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% -10% 0); } }
+
+/* Karcis keluar satu per satu seperti dicetak, lalu skornya dicap */
+.karcis-baris { filter: drop-shadow(0 6px 10px rgba(86, 13, 22, .22)); }
+.karcis {
+  position: relative; animation: cetak .7s cubic-bezier(.2, .8, .2, 1) both;
+  transition: transform .35s cubic-bezier(.3, 1.5, .5, 1);
+}
+.karcis:nth-child(2) { animation-delay: .14s; }
+.karcis:nth-child(3) { animation-delay: .28s; }
+@keyframes cetak { from { clip-path: inset(0 100% 0 0); translate: -1.5rem 0; } to { clip-path: inset(0); translate: 0 0; } }
+
+.karcis-skor b { animation: cap .45s cubic-bezier(.3, 1.6, .5, 1) .55s both; }
+.karcis:nth-child(2) .karcis-skor b { animation-delay: .69s; }
+.karcis:nth-child(3) .karcis-skor b { animation-delay: .83s; }
+@keyframes cap { from { opacity: 0; transform: scale(2) rotate(-14deg); } to { opacity: 1; transform: none; } }
+
+/* Kilau melintas saat karcis disentuh kursor */
+.karcis::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .3) 50%, transparent 65%);
+}
+@media (hover: hover) {
+  .karcis:hover { transform: translateY(-6px) rotate(-1deg); }
+  .karcis:hover::after { transform: translateX(110%); transition: transform .75s ease-out; }
+  [data-testid="stTable"] tbody tr { transition: background-color .2s; }
+  [data-testid="stTable"] tbody tr:hover { background-color: #FBF3F3; }
+}
+
+/* Isi tab berganti dengan halus */
+.stTabs [role="tabpanel"] { animation: ganti .4s ease-out; }
+@keyframes ganti { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.stTabs [data-baseweb="tab"] p { transition: color .2s; }
+.stTabs [data-baseweb="tab-highlight"] { transition: left .35s cubic-bezier(.2, .8, .2, 1), width .35s cubic-bezier(.2, .8, .2, 1); }
+
+/* Matikan animasi untuk pengguna yang memilih "kurangi gerakan" di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  .papan h1, .papan::before, .papan::after, .karcis, .karcis-skor b, .stTabs [role="tabpanel"] { animation: none; }
+  .karcis, .karcis::after { transition: none !important; }
+  .karcis:hover { transform: none; }
+}

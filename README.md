@@ -26,6 +26,7 @@ Aplikasi terbuka di http://localhost:8501. Untuk menjalankan pengujian: `python 
 | `matriks.py` | Algoritma matriks manual, tanpa `numpy.linalg` |
 | `rekomendasi.py` | Mesin rekomendasi |
 | `app.py` | Antarmuka Streamlit |
+| `gaya.css`, `.streamlit/config.toml`, `static/` | Warna, tata letak, dan font tampilan |
 | `uji.py` | Pengujian; NumPy hanya dipakai di sini sebagai pembanding |
 | `data/rating.csv` | Rating sintetis skala 1-5, sel kosong = belum dirating |
 | `data/genre.csv` | Genre film (1 = termasuk), disederhanakan untuk proyek ini |

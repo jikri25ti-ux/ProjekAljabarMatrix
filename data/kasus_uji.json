@@ -1,0 +1,12 @@
+[
+  {"nama": "Normal 3x3", "A": [[4, 3, 5], [5, 4, 3], [3, 5, 4]], "b": [3.9, 4.3, 3.8],
+   "det": 36, "jenis": "solusi tunggal", "x": ["1/2", "3/10", "1/5"]},
+  {"nama": "Normal 2x2", "A": [[2, 1], [1, 3]], "b": [5, 10],
+   "det": 5, "jenis": "solusi tunggal", "x": ["1", "3"]},
+  {"nama": "Pivot pertama nol", "A": [[0, 1], [1, 0]], "b": [2, 3],
+   "det": -1, "jenis": "solusi tunggal", "x": ["3", "2"]},
+  {"nama": "Singular, konsisten", "A": [[1, 2], [2, 4]], "b": [3, 6],
+   "det": 0, "jenis": "tak hingga banyak solusi", "x": null},
+  {"nama": "Singular, tidak konsisten", "A": [[1, 2], [2, 4]], "b": [3, 7],
+   "det": 0, "jenis": "tidak ada solusi", "x": null}
+]
