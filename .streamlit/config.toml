@@ -1,0 +1,31 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#7A1420"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F1F1"
+textColor = "#261A1B"
+dataframeHeaderBackgroundColor = "#F6F1F1"
+borderColor = "#DCCFD0"
+linkColor = "#7A1420"
+font = "'Public Sans', sans-serif"
+headingFont = "'Big Shoulders Display', sans-serif"
+baseRadius = "2px"
+
+[[theme.fontFaces]]
+family = "Public Sans"
+url = "app/static/PublicSans.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Big Shoulders Display"
+url = "app/static/BigShoulders.woff2"
+weight = "100 900"

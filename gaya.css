@@ -1,0 +1,47 @@
+/* Merah tua #7A1420, merah gelap #560D16, sobekan karcis #F1DFE0, teks #261A1B */
+.block-container { max-width: 1080px; padding-top: 0; padding-bottom: 4rem; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* Papan judul selebar layar */
+.papan {
+  background: #7A1420; color: #fff; padding: 3rem 0 1.75rem; margin-bottom: .75rem;
+  box-shadow: 0 0 0 100vmax #7A1420; clip-path: inset(0 -100vmax);
+}
+.papan h1 { font-family: 'Big Shoulders Display', sans-serif; color: #fff; font-size: 4.25rem; font-weight: 800; line-height: 1; padding: 0; margin: 0 0 .6rem; }
+.papan p { margin: 0; max-width: 62ch; color: #F6E4E5; }
+
+h2, h3, h4 { font-weight: 700 !important; }
+.stTabs [data-baseweb="tab-list"] { gap: 1.5rem; }
+.stTabs [data-baseweb="tab"] p { font-size: 1rem; }
+.stTabs [aria-selected="true"] p { font-weight: 700; }
+
+/* Karcis: elemen utama halaman */
+.karcis-baris { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 1rem; margin: .5rem 0 1.5rem; }
+.karcis {
+  --sobek: 5.4rem; display: grid; grid-template-columns: 1fr var(--sobek); min-height: 9.5rem;
+  background: #7A1420; color: #fff;
+  -webkit-mask: radial-gradient(circle .55rem at calc(100% - var(--sobek)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle .55rem at calc(100% - var(--sobek)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle .55rem at calc(100% - var(--sobek)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle .55rem at calc(100% - var(--sobek)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.karcis-isi { padding: 1rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between; }
+.karcis-judul { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 1.75rem; line-height: 1.05; }
+.karcis:first-child .karcis-judul { font-size: 2.6rem; }
+.karcis-ket { font-size: .875rem; color: #F6E4E5; }
+.karcis-skor {
+  background: #F1DFE0; color: #560D16; border-left: 2px dashed #7A1420;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.karcis-skor b { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 2.2rem; line-height: 1; }
+.karcis-skor span { font-size: .8rem; }
+
+/* Tabel */
+[data-testid="stTable"] th { background: #F6F1F1; color: #560D16 !important; font-weight: 600; }
+[data-testid="stTable"] td { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .papan h1 { font-size: 3.1rem; }
+  .karcis-baris { grid-template-columns: 1fr; }
+  .karcis { min-height: 7rem; }
+}
