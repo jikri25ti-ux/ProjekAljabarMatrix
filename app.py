@@ -122,6 +122,8 @@ with tab_bobot:
                 pesan = "Ada bobot negatif atau semua bobot nol, jadi tidak masuk akal sebagai bobot."
             else:
                 w = [v / sum(x) for v in x]
+                st.write("Artinya, pengaruh tiap kriteria pada skor: "
+                         + ", ".join(f"{k} **{v:.0%}**" for k, v in zip(KRITERIA, w)) + ".")
                 if abs(sum(x) - 1) > 1e-9:
                     st.warning(f"Jumlah bobot = {sum(x):.4g}, jadi dinormalkan (dibagi jumlahnya) "
                                "supaya skor tetap di skala 1-5.")
