@@ -4,7 +4,8 @@ Proyek 1 mata kuliah Aljabar Matriks, Politeknik Caltex Riau.
 
 Aplikasi ini merekomendasikan 3 film teratas untuk seorang pengguna dari matriks rating 6 pengguna × 10 film.
 
-**Anggota:** (Jikri Pratama Suhendra, Nim 2555301091) dan (Aurora Remita Putri, 2555301031)
+**Anggota:** 
+Jikri Pratama Suhendra Nim 2555301091 Aurora Remita Putri 2555301031
 
 ## Cara menjalankan
 
