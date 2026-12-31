@@ -6,6 +6,7 @@ Aplikasi ini merekomendasikan 3 film teratas untuk seorang pengguna dari matriks
 
 **Anggota:** 
 Jikri Pratama Suhendra
+
 Aurora Remita Putri
 
 ## Cara menjalankan
